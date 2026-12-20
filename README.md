@@ -1,82 +1,49 @@
-# Tramply — MVP Universitário
+# Tramply
 
-> Uma plataforma de capacitação, gestão financeira e oportunidades para Microempreendedores Individuais (MEIs).
+Protótipo universitário para microempreendedores individuais (MEIs) explorarem trilhas de aprendizado, simularem receitas e despesas e encontrarem oportunidades de formação.
 
----
+**[Abrir demonstração](https://tramply-mvp-2-0.vercel.app/)** · [Escopo do projeto](docs/escopo.md) · [Sistema visual Tramply Vision](docs/DESIGN.md)
 
-## Sobre o Projeto
+![Painel do Tramply com a trilha Crescer em 35%, o próximo módulo de precificação e os atalhos para o simulador e a comunidade](docs/painel.png)
 
-A **Tramply** nasceu com o objetivo de apoiar o MEI em sua jornada, oferecendo um ecossistema que combina educação prática, organização financeira (simuladores de cenários) e conexão com o mercado (hub de oportunidades e networking).
+## Experimente uma projeção de receita
 
-Este repositório contém o **Protótipo de Alta Fidelidade (MVP)** desenvolvido para apresentação acadêmica e validação de conceito. O foco do projeto foi construir uma experiência do usuário (UX) intuitiva, humanizada e livre de fricções, ajudando pequenos empreendedores a formalizar, gerir e expandir seus negócios.
+1. Na tela de login, use um e-mail fictício como `demo@example.com` e uma senha de exemplo. Selecione **Entrar no Hub**.
+2. No painel, abra **Simulador Financeiro** e escolha **Receitas e Vendas**.
+3. Mantenha as duas receitas de exemplo e clique em **Calcular projeção**.
+4. Compare os cenários **Conservador**, **Provável** e **Otimista**. Com os dados iniciais, o conservador exibe **R$ 5.850,00**.
 
-Link: https://tramply-mvp-2-0.vercel.app/
+O protótipo simula o login e as respostas da mentora. Use apenas dados fictícios. As projeções seguem [regras fixas da interface](src/pages/SimuladorRendaResultado.jsx) e servem para demonstrar a experiência. Recarregar a página restaura as [receitas de exemplo](src/store/useSimuladorStore.js).
 
----
+## Como o projeto está organizado
 
-## Tecnologias Utilizadas
+As [27 telas](src/App.jsx) se dividem em quatro jornadas. A rota inicial redireciona para o login.
 
-A arquitetura do MVP foi construída com foco em performance e modularidade no ecossistema moderno de desenvolvimento Front-End:
+| Jornada | O que explorar |
+| --- | --- |
+| Perfil | Cadastro, diagnóstico do negócio e objetivos de aprendizado |
+| Aprendizado | Painel com ou sem trilha ativa, módulos e progresso |
+| Finanças | Projeção de receitas e análise de despesas |
+| Oportunidades | Estudos de caso, comunidade, ferramentas e eventos |
 
-- **React 19** — Biblioteca principal de UI.
-- **Vite** — Build tool ágil e otimizada.
-- **Tailwind CSS v4** — Estilização utilitária escalável.
-- **Zustand** — Gerenciamento de estado global (simuladores e configuração).
-- **React Router Dom v7** — Roteamento das jornadas do usuário.
+O frontend usa React 19 e Vite. O React Router 7 carrega as telas sob demanda. O [layout compartilhado](src/layouts/MainLayout.jsx) reúne a navegação das áreas internas, enquanto o login e o questionário ocupam a tela inteira. O Zustand mantém os dados da simulação entre telas.
 
----
+## Executar localmente
 
-## Jornada do Usuário (Fluxos Principais)
-
-O projeto engloba um fluxo completo com **27 telas**, organizado nas seguintes trilhas:
-
-1. **Onboarding & Diagnóstico:** Login → Quiz de Situação Atual → Objetivos → Resposta da IA → Perfil do Empreendedor.
-2. **Dashboard & Aprendizado:** Dashboard Dinâmico (com/sem trilha ativa) → Módulos de Estudo gamificados.
-3. **Simuladores Financeiros:** Projeções realistas (Conservador, Provável, Otimista) de renda e despesas.
-4. **Hub de Oportunidades:** Casos de Estudo (Ex: Análise de MEIs reais) → Comunidade de Networking → Eventos → Ferramentas recomendadas.
-
----
-
-## Como Rodar Localmente
-
-Siga as instruções abaixo para rodar o projeto em sua máquina:
-
-### 1. Pré-requisitos
-- Ter o [Node.js](https://nodejs.org/) instalado (versão 18+ recomendada).
-
-### 2. Instalação
-
-Clone o repositório e acesse a pasta do projeto:
+Use Node.js 22 e npm 10, versões verificadas neste projeto. A interface carrega Tailwind CSS, fontes e ícones pela internet, conforme o [HTML de entrada](index.html).
 
 ```bash
-git clone <url-do-repositorio>
-cd tramply-prototipo
+git clone https://github.com/Moura1908/Tramply-MVP2.0.git
+cd Tramply-MVP2.0
+npm ci --no-audit --no-fund
+npm run dev -- --strictPort
 ```
 
-Instale as dependências:
+Abra [localhost:3000](http://localhost:3000/). A [configuração do Vite](vite.config.js) define a porta 3000. Com `--strictPort`, o servidor avisa se ela estiver ocupada.
+
+Para conferir a versão de produção, encerre o servidor com **Ctrl+C** e execute os comandos abaixo. O primeiro gera a pasta `dist/`. O segundo serve os arquivos gerados no endereço indicado pelo terminal.
 
 ```bash
-npm install
+npm run build
+npm run preview
 ```
-
-### 3. Executando o Servidor de Desenvolvimento
-
-```bash
-npm run dev
-```
-
-Acesse [http://localhost:5173](http://localhost:5173) em seu navegador para explorar o protótipo.
-
----
-
-## Design System: "Tramply Vision"
-
-A identidade visual foi desenhada para transmitir seriedade sem perder a empatia e a inovação.
-
-- **Cores Principais:** 
-  - `Deep Navy` (`#000f3b`): Fundo principal, transmite solidez e confiança.
-  - `Tropical Mint` (`#4ff0aa`): Cor de destaque (calls-to-action), evoca crescimento e modernidade.
-- **Tipografia:** `Plus Jakarta Sans` (garante excelente legibilidade em telas pequenas e grandes).
-- **Acessibilidade:** Contrastes testados e elementos de navegação amigáveis para uso prolongado.
-
----
